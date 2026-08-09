@@ -1,0 +1,10 @@
+// MongoDB Schema for Product.
+
+import mongoose, { Schema } from "mongoose";
+
+const ProductSchema = new Schema({
+    name: { type: String, required: true },
+    price: { type: Number, required: true }
+});
+
+export const Product = mongoose.models.Product || mongoose.model("Product", ProductSchema); // hot-reload guard on model export
